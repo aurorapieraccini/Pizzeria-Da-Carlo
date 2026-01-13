@@ -14,6 +14,7 @@ export const Footer = () => {
           src={pizzeriaConfig.logo} 
           alt={pizzeriaConfig.nome} 
           className="footer-logo"
+          style={{ margin: '0 auto 1rem auto', display: 'block' }}
         />
         
         <div className="footer-name">{pizzeriaConfig.nome}</div>
