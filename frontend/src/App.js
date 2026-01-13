@@ -1,38 +1,63 @@
-import { useEffect } from "react";
-import "@/App.css";
+import React from "react";
+import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import { Header } from "./components/Header";
+import { HeroSection } from "./components/HeroSection";
+import { MenuSection } from "./components/MenuSection";
+import { InfoSection } from "./components/InfoSection";
+import { ContattiSection } from "./components/ContattiSection";
+import { Footer } from "./components/Footer";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
+// Pagina principale - One Page
+const HomePage = () => {
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
+    <div className="pizzeria-container">
+      <Header />
+      <main>
+        <HeroSection />
+        <MenuSection />
+        <InfoSection />
+        <ContattiSection />
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+// Pagina Privacy
+const PrivacyPage = () => {
+  return (
+    <div className="pizzeria-container">
+      <Header />
+      <main style={{ paddingTop: '120px', paddingBottom: '80px', minHeight: '60vh' }}>
+        <div style={{ maxWidth: '800px', margin: '0 auto', padding: '0 1.5rem' }}>
+          <h1 style={{ fontSize: '2rem', fontWeight: '700', marginBottom: '2rem' }}>Privacy Policy</h1>
+          <p style={{ color: 'var(--text-secondary)', lineHeight: '1.8' }}>
+            Questa pagina contiene la Privacy Policy della Pizzeria Da Carlo. 
+            I dati personali raccolti vengono trattati nel rispetto del GDPR e della normativa italiana vigente.
+          </p>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+// Pagina Cookie
+const CookiePage = () => {
+  return (
+    <div className="pizzeria-container">
+      <Header />
+      <main style={{ paddingTop: '120px', paddingBottom: '80px', minHeight: '60vh' }}>
+        <div style={{ maxWidth: '800px', margin: '0 auto', padding: '0 1.5rem' }}>
+          <h1 style={{ fontSize: '2rem', fontWeight: '700', marginBottom: '2rem' }}>Cookie Policy</h1>
+          <p style={{ color: 'var(--text-secondary)', lineHeight: '1.8' }}>
+            Questa pagina contiene la Cookie Policy della Pizzeria Da Carlo.
+            Il sito utilizza cookie tecnici per garantire il corretto funzionamento.
+          </p>
+        </div>
+      </main>
+      <Footer />
     </div>
   );
 };
@@ -42,9 +67,9 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/cookie" element={<CookiePage />} />
         </Routes>
       </BrowserRouter>
     </div>
