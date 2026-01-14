@@ -327,3 +327,5 @@ agent_communication:
     message: "Backend implementato con API CRUD complete per config e pizze. Frontend integrato con Context API per caricare dati dal backend. Testare tutti gli endpoint API."
   - agent: "testing"
     message: "✅ TESTING COMPLETATO - Tutti gli endpoint API testati con successo (8/8 test passati). API CRUD complete per configurazione e pizze funzionanti correttamente. Database popolato con dati iniziali. Tutti i casi d'uso testati: creazione, lettura, aggiornamento, eliminazione."
+  - agent: "testing"
+    message: "✅ FRONTEND UI TESTING COMPLETATO - Testato completamente il sito Pizzeria Da Carlo con Playwright su desktop (1920x1080) e mobile (390x844). Tutti i test passati (10/10): caricamento dati backend, header fisso, CTA buttons, menu con prezzi, Google Maps, telefono/WhatsApp, footer links, responsività mobile. Nessun errore console. Sito completamente funzionale e pronto per produzione."
