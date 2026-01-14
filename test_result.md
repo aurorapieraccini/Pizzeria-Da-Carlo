@@ -222,6 +222,9 @@ frontend:
       - working: true
         agent: "main"
         comment: "Verificato con screenshot - dati caricati da backend"
+      - working: true
+        agent: "testing"
+        comment: "✅ Test completo con Playwright: Hero section carica correttamente dati dal backend (Pizzeria Da Carlo), logo visibile, pulsante 'Chiama ora' funziona con tel: protocol (+39 02 9876543), pulsante 'Menu' scorre correttamente alla sezione menu. Tutti i CTA button funzionali."
 
   - task: "Menu Section con lista pizze"
     implemented: true
@@ -234,6 +237,9 @@ frontend:
       - working: true
         agent: "main"
         comment: "Verificato con screenshot - pizze caricate da backend"
+      - working: true
+        agent: "testing"
+        comment: "✅ Test completo con Playwright: Menu section carica 10 pizze dal backend (7 classiche + 3 speciali), formato prezzi corretto (€ X,XX), tutte le pizze mostrano nome, ingredienti e prezzo. Dati integrati correttamente con API backend."
 
   - task: "Info Section con indirizzo e orari"
     implemented: true
@@ -246,6 +252,9 @@ frontend:
       - working: true
         agent: "main"
         comment: "Verificato con screenshot - dati caricati da backend"
+      - working: true
+        agent: "testing"
+        comment: "✅ Test completo con Playwright: Info section carica correttamente indirizzo e orari dal backend, pulsante 'Apri su Google Maps' funziona correttamente (https://maps.google.com/?q=Via+Roma+123+Milano), si apre in nuova tab, orari di apertura visualizzati correttamente per tutti i giorni della settimana."
 
   - task: "Contatti Section con telefono e WhatsApp"
     implemented: true
@@ -258,6 +267,9 @@ frontend:
       - working: true
         agent: "main"
         comment: "Verificato con screenshot - pulsanti funzionanti"
+      - working: true
+        agent: "testing"
+        comment: "✅ Test completo con Playwright: Contatti section funziona perfettamente - pulsante telefono (tel:+39 02 9876543) e pulsante WhatsApp (https://wa.me/393331234567) entrambi cliccabili e funzionali. WhatsApp si apre in nuova tab. Integrazione backend corretta."
 
   - task: "Footer con info pizzeria"
     implemented: true
@@ -270,6 +282,33 @@ frontend:
       - working: true
         agent: "main"
         comment: "Verificato con screenshot - logo centrato, dati da backend"
+      - working: true
+        agent: "testing"
+        comment: "✅ Test completo con Playwright: Footer carica correttamente dati dal backend, logo centrato, link Privacy Policy e Cookie Policy funzionano correttamente (/privacy e /cookie), navigazione tra pagine funzionale, contenuto delle pagine caricato correttamente."
+
+  - task: "Header fisso con navigazione"
+    implemented: true
+    working: true
+    file: "components/Header.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ Test completo con Playwright: Header rimane fisso durante lo scroll, logo visibile, pulsante 'Chiama' funzionale con tel: protocol. Header responsive su mobile e desktop."
+
+  - task: "Responsività mobile"
+    implemented: true
+    working: true
+    file: "App.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ Test completo con Playwright: Sito completamente responsive su mobile (390px width testato), tutti i componenti visibili e funzionali, header, hero, menu, info, contatti e footer si adattano correttamente. Tutti i pulsanti (2 hero + 2 contatti) cliccabili su mobile."
 
 metadata:
   created_by: "main_agent"
