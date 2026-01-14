@@ -278,12 +278,7 @@ metadata:
   run_ui: false
 
 test_plan:
-  current_focus:
-    - "GET /api/config - Configurazione pizzeria"
-    - "GET /api/pizze - Lista pizze"
-    - "POST /api/pizze - Crea pizza"
-    - "PUT /api/pizze/{id} - Aggiorna pizza"
-    - "DELETE /api/pizze/{id} - Elimina pizza"
+  current_focus: []
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
