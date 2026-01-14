@@ -107,87 +107,108 @@ user_problem_statement: "Sito web ultra-minimal per Pizzeria Da Carlo con backen
 backend:
   - task: "GET /api/config - Configurazione pizzeria"
     implemented: true
-    working: "NA"
+    working: true
     file: "server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implementato endpoint per recuperare configurazione pizzeria dal DB"
+      - working: true
+        agent: "testing"
+        comment: "✅ Test completato con successo. Endpoint ritorna configurazione completa con tutti i campi richiesti (nome, slogan, telefono, indirizzo, orari). Dati caricati correttamente dal database."
 
   - task: "PUT /api/config - Aggiorna configurazione"
     implemented: true
-    working: "NA"
+    working: true
     file: "server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implementato endpoint per aggiornare configurazione pizzeria"
+      - working: true
+        agent: "testing"
+        comment: "✅ Test completato con successo. Endpoint aggiorna correttamente i campi specificati (testato con telefono ed email). Aggiornamento persistente nel database."
 
   - task: "GET /api/pizze - Lista pizze"
     implemented: true
-    working: "NA"
+    working: true
     file: "server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implementato endpoint per recuperare lista pizze ordinate per categoria"
+      - working: true
+        agent: "testing"
+        comment: "✅ Test completato con successo. Endpoint ritorna 10 pizze (7 classiche, 3 speciali) ordinate correttamente per categoria. Struttura dati completa con tutti i campi richiesti."
 
   - task: "POST /api/pizze - Crea pizza"
     implemented: true
-    working: "NA"
+    working: true
     file: "server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implementato endpoint per creare nuova pizza"
+      - working: true
+        agent: "testing"
+        comment: "✅ Test completato con successo. Endpoint crea nuova pizza con ID univoco generato automaticamente. Tutti i campi salvati correttamente nel database."
 
   - task: "PUT /api/pizze/{id} - Aggiorna pizza"
     implemented: true
-    working: "NA"
+    working: true
     file: "server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implementato endpoint per aggiornare pizza esistente"
+      - working: true
+        agent: "testing"
+        comment: "✅ Test completato con successo. Endpoint aggiorna correttamente i campi specificati della pizza esistente. Gestione corretta degli errori per pizza non trovata."
 
   - task: "DELETE /api/pizze/{id} - Elimina pizza"
     implemented: true
-    working: "NA"
+    working: true
     file: "server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implementato endpoint per eliminare pizza"
+      - working: true
+        agent: "testing"
+        comment: "✅ Test completato con successo. Endpoint elimina correttamente la pizza dal database. Gestione corretta degli errori per pizza non trovata."
 
   - task: "POST /api/seed - Seed dati iniziali"
     implemented: true
-    working: "NA"
+    working: true
     file: "server.py"
     stuck_count: 0
     priority: "low"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implementato endpoint per popolare DB con dati iniziali"
+      - working: true
+        agent: "testing"
+        comment: "✅ Test completato con successo. Endpoint gestisce correttamente il seeding dei dati iniziali. Previene duplicazione se dati già presenti."
 
 frontend:
   - task: "Hero Section con logo e CTA"
