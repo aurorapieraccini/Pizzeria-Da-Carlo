@@ -101,3 +101,172 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Sito web ultra-minimal per Pizzeria Da Carlo con backend MongoDB per gestire menu dinamicamente"
+
+backend:
+  - task: "GET /api/config - Configurazione pizzeria"
+    implemented: true
+    working: "NA"
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implementato endpoint per recuperare configurazione pizzeria dal DB"
+
+  - task: "PUT /api/config - Aggiorna configurazione"
+    implemented: true
+    working: "NA"
+    file: "server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implementato endpoint per aggiornare configurazione pizzeria"
+
+  - task: "GET /api/pizze - Lista pizze"
+    implemented: true
+    working: "NA"
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implementato endpoint per recuperare lista pizze ordinate per categoria"
+
+  - task: "POST /api/pizze - Crea pizza"
+    implemented: true
+    working: "NA"
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implementato endpoint per creare nuova pizza"
+
+  - task: "PUT /api/pizze/{id} - Aggiorna pizza"
+    implemented: true
+    working: "NA"
+    file: "server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implementato endpoint per aggiornare pizza esistente"
+
+  - task: "DELETE /api/pizze/{id} - Elimina pizza"
+    implemented: true
+    working: "NA"
+    file: "server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implementato endpoint per eliminare pizza"
+
+  - task: "POST /api/seed - Seed dati iniziali"
+    implemented: true
+    working: "NA"
+    file: "server.py"
+    stuck_count: 0
+    priority: "low"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implementato endpoint per popolare DB con dati iniziali"
+
+frontend:
+  - task: "Hero Section con logo e CTA"
+    implemented: true
+    working: true
+    file: "components/HeroSection.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Verificato con screenshot - dati caricati da backend"
+
+  - task: "Menu Section con lista pizze"
+    implemented: true
+    working: true
+    file: "components/MenuSection.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Verificato con screenshot - pizze caricate da backend"
+
+  - task: "Info Section con indirizzo e orari"
+    implemented: true
+    working: true
+    file: "components/InfoSection.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Verificato con screenshot - dati caricati da backend"
+
+  - task: "Contatti Section con telefono e WhatsApp"
+    implemented: true
+    working: true
+    file: "components/ContattiSection.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Verificato con screenshot - pulsanti funzionanti"
+
+  - task: "Footer con info pizzeria"
+    implemented: true
+    working: true
+    file: "components/Footer.jsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Verificato con screenshot - logo centrato, dati da backend"
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "GET /api/config - Configurazione pizzeria"
+    - "GET /api/pizze - Lista pizze"
+    - "POST /api/pizze - Crea pizza"
+    - "PUT /api/pizze/{id} - Aggiorna pizza"
+    - "DELETE /api/pizze/{id} - Elimina pizza"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "main"
+    message: "Backend implementato con API CRUD complete per config e pizze. Frontend integrato con Context API per caricare dati dal backend. Testare tutti gli endpoint API."
