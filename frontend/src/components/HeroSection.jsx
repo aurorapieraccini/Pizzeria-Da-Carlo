@@ -1,33 +1,53 @@
 import React from 'react';
 import { Phone, UtensilsCrossed } from 'lucide-react';
-import { pizzeriaConfig } from '../data/mock';
+import { usePizzeria } from '../context/PizzeriaContext';
 
 export const HeroSection = () => {
+  const { config, loading } = usePizzeria();
+
+  if (loading) {
+    return (
+      <section id="hero" className="hero-section">
+        <div className="hero-content">
+          <div className="animate-pulse">
+            <div className="w-48 h-48 bg-gray-200 rounded-lg mx-auto mb-8"></div>
+            <div className="h-12 bg-gray-200 rounded w-3/4 mx-auto mb-4"></div>
+            <div className="h-6 bg-gray-200 rounded w-1/2 mx-auto mb-8"></div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section id="hero" className="hero-section">
       <div className="hero-content">
-        <img 
-          src={pizzeriaConfig.logo} 
-          alt={pizzeriaConfig.nome} 
-          className="hero-logo"
-        />
+        {config.logo && (
+          <img 
+            src={config.logo} 
+            alt={config.nome} 
+            className="hero-logo"
+          />
+        )}
         
         <h1 className="hero-title">
-          {pizzeriaConfig.nome}
+          {config.nome}
         </h1>
         
         <p className="hero-subtitle">
-          {pizzeriaConfig.slogan}
+          {config.slogan}
         </p>
         
         <div className="hero-buttons">
-          <a 
-            href={`tel:${pizzeriaConfig.telefono}`}
-            className="btn-pizzeria"
-          >
-            <Phone size={20} />
-            Chiama ora
-          </a>
+          {config.telefono && (
+            <a 
+              href={`tel:${config.telefono}`}
+              className="btn-pizzeria"
+            >
+              <Phone size={20} />
+              Chiama ora
+            </a>
+          )}
           
           <a 
             href="#menu"

@@ -1,9 +1,30 @@
 import React from 'react';
 import { Phone, MessageCircle } from 'lucide-react';
-import { pizzeriaConfig } from '../data/mock';
+import { usePizzeria } from '../context/PizzeriaContext';
 
 export const ContattiSection = () => {
-  const whatsappUrl = `https://wa.me/${pizzeriaConfig.whatsapp.replace(/[^0-9]/g, '')}`;
+  const { config, loading } = usePizzeria();
+  
+  const whatsappUrl = config.whatsapp 
+    ? `https://wa.me/${config.whatsapp.replace(/[^0-9]/g, '')}` 
+    : '';
+
+  if (loading) {
+    return (
+      <section id="contatti" className="contatti-section">
+        <div className="contatti-container">
+          <h2 className="section-title">Contattaci</h2>
+          <div className="animate-pulse">
+            <div className="h-5 bg-gray-200 rounded w-2/3 mx-auto mb-8"></div>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <div className="h-14 bg-gray-200 rounded-full w-48 mx-auto"></div>
+              <div className="h-14 bg-gray-200 rounded-full w-48 mx-auto"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="contatti" className="contatti-section">
@@ -15,23 +36,27 @@ export const ContattiSection = () => {
         </p>
         
         <div className="contatti-buttons">
-          <a 
-            href={`tel:${pizzeriaConfig.telefono}`}
-            className="btn-pizzeria"
-          >
-            <Phone size={20} />
-            {pizzeriaConfig.telefono}
-          </a>
+          {config.telefono && (
+            <a 
+              href={`tel:${config.telefono}`}
+              className="btn-pizzeria"
+            >
+              <Phone size={20} />
+              {config.telefono}
+            </a>
+          )}
           
-          <a 
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-pizzeria btn-whatsapp"
-          >
-            <MessageCircle size={20} />
-            WhatsApp
-          </a>
+          {config.whatsapp && (
+            <a 
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-pizzeria btn-whatsapp"
+            >
+              <MessageCircle size={20} />
+              WhatsApp
+            </a>
+          )}
         </div>
       </div>
     </section>
